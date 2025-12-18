@@ -1,0 +1,35 @@
+======================================================================
+RAY TRACING ACCELERATION STRUCTURE PERFORMANCE SUMMARY
+======================================================================
+
+OVERALL STATISTICS:
+----------------------------------------------------------------------
+Total experiments: 32
+Acceleration methods tested: 6
+Scenes tested: 2
+Resolution range: 800×600 to 3840×2160
+
+BEST PERFORMERS:
+----------------------------------------------------------------------
+Fastest build: gpu_lbvh (13.9ms)
+Fastest render: gpu_lbvh (4.4ms)
+Most efficient traversal: lbvh (1.49 tri tests/ray)
+
+METHOD COMPARISON (Average across all tests):
+----------------------------------------------------------------------
+          build_ms  render_ms  avg_tri_tests  avg_node_tests
+accel                                                       
+bvh        1278.14     492.51           5.67           26.32
+gpu_bvh    1590.60      13.86           3.33           23.48
+gpu_lbvh     14.84       4.54           2.11           94.05
+grid         15.81      81.75          20.75            2.15
+hlbvh       189.03     564.19           2.87           55.48
+lbvh        149.56     338.97           1.77           25.17
+
+GPU SPEEDUP ANALYSIS:
+----------------------------------------------------------------------
+800×600: 2.7× speedup (CPU: 79.6ms, GPU: 29.5ms)
+1920×1080: 35.5× speedup (CPU: 358.9ms, GPU: 10.1ms)
+3840×2160: 60.7× speedup (CPU: 839.3ms, GPU: 13.8ms)
+
+======================================================================
